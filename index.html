@@ -1,136 +1,566 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>NESC Routes and Schedules</title>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NESC Routes and Schedules</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    color: #222;
+}
+
+h1 {
+    text-align: center;
+}
+
+h2 {
+    margin-top: 35px;
+    border-bottom: 2px solid #7ea3cc;
+    padding-bottom: 6px;
+}
+
+/* ROUTE TABLE */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+th, td {
+    border: 1px solid #000;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #7ea3cc;
+}
+
+/* EASTERN TIME CLOCK */
+#et-clock {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    background: #e6f2ff;
+    border: 2px solid #7ea3cc;
+    padding: 10px;
+    border-radius: 8px 8px 0 0;
+}
+
+/* IMPORTANT SHIPPING NOTICE */
+.shipping-notice {
+    text-align: center;
+    background: #fff4df;
+    border: 2px solid #e5a33d;
+    border-top: none;
+    padding: 12px;
+    border-radius: 0 0 8px 8px;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.shipping-notice strong {
+    color: #9a5600;
+}
+
+.shipping-notice a {
+    color: #005ea8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.shipping-notice a:hover {
+    text-decoration: underline;
+}
+
+/* SHIPPING EXCEPTIONS */
+.shipping-exceptions {
+    margin-top: 35px;
+    margin-bottom: 35px;
+}
+
+.shipping-exceptions-intro {
+    background: #e6f2ff;
+    border-left: 5px solid #7ea3cc;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+/* EXPANDABLE QUESTIONS */
+details {
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    background: #fff;
+}
+
+summary {
+    cursor: pointer;
+    padding: 14px 16px;
+    font-weight: bold;
+    background: #f2f5f8;
+    border-radius: 6px;
+}
+
+/* QUESTIONS WITH REPORTED EXCEPTIONS */
+details.has-exception {
+    border: 2px solid #e5a33d;
+}
+
+details.has-exception summary {
+    background: #fff0d6;
+    color: #7a4400;
+}
+
+/* EXCEPTION LABEL */
+.exception-label {
+    display: inline-block;
+    background: #e5a33d;
+    color: #222;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-left: 10px;
+}
+
+/* EXPANDED QUESTIONS */
+details[open] summary {
+    border-bottom: 1px solid #ccc;
+    border-radius: 6px 6px 0 0;
+}
+
+.exception-answer {
+    padding: 14px 18px;
+    line-height: 1.5;
+}
+
+/* SPECIAL WARNING */
+.restriction-box {
+    background: #fff4df;
+    border-left: 5px solid #e5a33d;
+    padding: 12px 15px;
+    border-radius: 4px;
+    margin: 10px 0;
+}
+
+/* CUTOFF TABLE */
+.cutoff-table {
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.cutoff-table th {
+    background: #e6f2ff;
+}
+
+/* WIRE CUTTING */
+.wire-cutting {
+    margin-top: 35px;
+}
+
+.wire-cutting p {
+    line-height: 1.5;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
     body {
-      font-family: Arial, sans-serif;
-      padding: 20px;
+        padding: 10px;
     }
+
     h1 {
-      text-align: center;
+        font-size: 24px;
     }
+
+    #et-clock {
+        font-size: 19px;
+    }
+
     table {
-      border-collapse: collapse;
-      width: 100%;
-      margin-bottom: 30px;
+        font-size: 13px;
     }
+
     th, td {
-      border: 1px solid #000;
-      padding: 8px;
-      text-align: left;
+        padding: 6px;
     }
-    th {
-      background-color: #7ea3cc;
+
+    .shipping-notice {
+        font-size: 14px;
     }
-  </style>
+
+    summary {
+        font-size: 14px;
+    }
+
+    .exception-label {
+        display: block;
+        width: fit-content;
+        margin-left: 0;
+        margin-top: 8px;
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+</style>
 </head>
+
 <body>
 
 <h1>NESC ROUTES AND SCHEDULES</h1>
 
-<div id="et-clock" style="
-    text-align:center;
-    font-size:24px;
-    font-weight:bold;
-    background:#e6f2ff;
-    border:2px solid #7ea3cc;
-    padding:10px;
-    border-radius:8px;
-    margin-bottom:20px;">
+<!-- CURRENT EASTERN TIME -->
+<div id="et-clock"></div>
+
+<!-- IMPORTANT SHIPPING INFORMATION NOTICE -->
+<div class="shipping-notice">
+    <strong>⚠ Important Shipping Information</strong><br>
+    Scroll down for
+    <a href="#shipping-exceptions">Shipping Exceptions</a>
+    and
+    <a href="#wire-cutting">Wire Cut Details</a>
+    specific to NESC.
 </div>
 
+<!-- ROUTE AND CUTOFF TABLE -->
 <table>
-  <tr>
+<tr>
     <th>Route</th>
     <th>Description</th>
     <th>Cutoff Times</th>
-  </tr>
+</tr>
 
-  <tr><td>1C</td><td>GENERIC AIR FREIGHT COLLECT</td><td>5:00 PM ET¹</td></tr>
-  <tr><td>1F</td><td>FEDERAL EXPRESS CO (AIR ONLY)</td><td>2:00 PM ET¹</td></tr>
-  <tr><td>1G</td><td>GENERIC AIR</td><td>5:00 PM ET¹</td></tr>
-  <tr><td>1H</td><td>EMERGENCY SHIPMENT</td><td>5:00 PM ET</td></tr>
+<tr><td>1C</td><td>GENERIC AIR FREIGHT COLLECT</td><td>5:00 PM ET¹</td></tr>
+<tr><td>1F</td><td>FEDERAL EXPRESS CO (AIR ONLY)</td><td>2:00 PM ET¹</td></tr>
+<tr><td>1G</td><td>GENERIC AIR</td><td>5:00 PM ET¹</td></tr>
+<tr><td>1H</td><td>EMERGENCY SHIPMENT</td><td>5:00 PM ET</td></tr>
 
-  <tr><td>2C</td><td>MOTOR FREIGHT COLLECT</td><td>3:00 PM ET</td></tr>
-  <tr><td>2D</td><td>CROSS DOCK DEDICATED</td><td>5:00 PM ET</td></tr>
-  <tr><td>2DW</td><td>CROSS DOCK DEDICATED WILL CALL</td><td>5:00 PM ET</td></tr>
-  <tr><td>2M</td><td>MOTOR FREIGHT DIRECT</td><td>3:00 PM ET</td></tr>
-  <tr><td>2T</td><td>STOCK TRANSFERS</td><td>5:00 PM ET</td></tr>
-  <tr><td>2X</td><td>CROSS DOCK*</td><td>5:00 PM ET</td></tr>
-  <tr><td>2XW</td><td>CROSS DOCK LTL FOR WILL CALL</td><td>3:00 PM ET</td></tr>
+<tr><td>2C</td><td>MOTOR FREIGHT COLLECT</td><td>3:00 PM ET</td></tr>
+<tr><td>2D</td><td>CROSS DOCK DEDICATED</td><td>5:00 PM ET</td></tr>
+<tr><td>2DW</td><td>CROSS DOCK DEDICATED WILL CALL</td><td>5:00 PM ET</td></tr>
+<tr><td>2M</td><td>MOTOR FREIGHT DIRECT</td><td>3:00 PM ET</td></tr>
+<tr><td>2T</td><td>STOCK TRANSFERS</td><td>5:00 PM ET</td></tr>
+<tr><td>2X</td><td>CROSS DOCK*</td><td>5:00 PM ET</td></tr>
+<tr><td>2XW</td><td>CROSS DOCK LTL FOR WILL CALL</td><td>3:00 PM ET</td></tr>
 
-  <tr><td>3A</td><td>FDX COL First Overnight</td><td></td></tr>
-  <tr><td>3C</td><td>FEDERAL EXPRESS COL GROUND</td><td>3:00 PM ET</td></tr>
-  <tr><td>3E</td><td>EXPORT/FREIGHT FORWARDER</td><td>5:00 PM ET¹</td></tr>
-  <tr><td>3O</td><td>FDX COL Express Saver</td><td></td></tr>
-  <tr><td>3R</td><td>FDX COL Priority Overnight</td><td>2:00 PM ET</td></tr>
-  <tr><td>3S</td><td>FDX COL Saturday</td><td></td></tr>
+<tr><td>3A</td><td>FDX COL First Overnight</td><td></td></tr>
+<tr><td>3C</td><td>FEDERAL EXPRESS COL GROUND</td><td>3:00 PM ET</td></tr>
+<tr><td>3E</td><td>EXPORT/FREIGHT FORWARDER</td><td>5:00 PM ET¹</td></tr>
+<tr><td>3O</td><td>FDX COL Express Saver</td><td></td></tr>
+<tr><td>3R</td><td>FDX COL Priority Overnight</td><td>2:00 PM ET</td></tr>
+<tr><td>3S</td><td>FDX COL Saturday</td><td></td></tr>
 
-  <tr><td>4A</td><td>UPS - EARLY AM</td><td>5:00 PM ET</td></tr>
-  <tr><td>4B</td><td>UPS - BLUE</td><td>5:00 PM ET</td></tr>
-  <tr><td>4C</td><td>UPS - COLLECT</td><td>5:00 PM ET</td></tr>
-  <tr><td>4G</td><td>UPS - GREEN</td><td>5:00 PM ET</td></tr>
-  <tr><td>4M</td><td>UPS - GROUND</td><td>5:00 PM ET</td></tr>
-  <tr><td>4O</td><td>UPS - ORANGE</td><td>5:00 PM ET</td></tr>
-  <tr><td>4R</td><td>UPS - RED</td><td>5:00 PM ET</td></tr>
-  <tr><td>4S</td><td>UPS - SATURDAY</td><td>5:00 PM ET</td></tr>
-  <tr><td>4X</td><td>Cross Dock UPS Ground</td><td>5:00 PM ET</td></tr>
-  <tr><td>4XW</td><td>CROSS DOCK WILL CALL UPS</td><td>5:00 PM ET</td></tr>
+<tr><td>4A</td><td>UPS - EARLY AM</td><td>5:00 PM ET</td></tr>
+<tr><td>4B</td><td>UPS - BLUE</td><td>5:00 PM ET</td></tr>
+<tr><td>4C</td><td>UPS - COLLECT</td><td>5:00 PM ET</td></tr>
+<tr><td>4G</td><td>UPS - GREEN</td><td>5:00 PM ET</td></tr>
+<tr><td>4M</td><td>UPS - GROUND</td><td>5:00 PM ET</td></tr>
+<tr><td>4O</td><td>UPS - ORANGE</td><td>5:00 PM ET</td></tr>
+<tr><td>4R</td><td>UPS - RED</td><td>5:00 PM ET</td></tr>
+<tr><td>4S</td><td>UPS - SATURDAY</td><td>5:00 PM ET</td></tr>
+<tr><td>4X</td><td>Cross Dock UPS Ground</td><td>5:00 PM ET</td></tr>
+<tr><td>4XW</td><td>CROSS DOCK WILL CALL UPS</td><td>5:00 PM ET</td></tr>
 
-  <tr><td>5M</td><td>STANDARD MAIL</td><td>N/A</td></tr>
-  <tr><td>5P</td><td>PRIORITY MAIL</td><td>N/A</td></tr>
+<tr><td>5M</td><td>STANDARD MAIL</td><td>N/A</td></tr>
+<tr><td>5P</td><td>PRIORITY MAIL</td><td>N/A</td></tr>
 
-  <tr><td>6A</td><td>GRAYBAR TRUCK AM</td><td>5:00 PM ET</td></tr>
-  <tr><td>6P</td><td>GRAYBAR TRUCK PM</td><td>N/A</td></tr>
-  <tr><td>6X</td><td>GRAYBAR TRUCK ANYTIME</td><td>5:00 PM ET</td></tr>
+<tr><td>6A</td><td>GRAYBAR TRUCK AM</td><td>5:00 PM ET</td></tr>
+<tr><td>6P</td><td>GRAYBAR TRUCK PM</td><td>N/A</td></tr>
+<tr><td>6X</td><td>GRAYBAR TRUCK ANYTIME</td><td>5:00 PM ET</td></tr>
 
-  <tr><td>7W</td><td>INTERNAL OFFICE ADJUSTMENTS</td><td>3:00 PM ET</td></tr>
+<tr><td>7W</td><td>INTERNAL OFFICE ADJUSTMENTS</td><td>3:00 PM ET</td></tr>
 
-  <tr><td>8C</td><td>GRAYBAR COUNTER</td><td>N/A</td></tr>
-  <tr><td>8X</td><td>CROSS DOCK WILL CALL</td><td>3:00 PM ET</td></tr>
-  <tr><td>8Z</td><td>WILLCALL-Service Center/SVC CTR</td><td>5:00 PM ET</td></tr>
+<tr><td>8C</td><td>GRAYBAR COUNTER</td><td>N/A</td></tr>
+<tr><td>8X</td><td>CROSS DOCK WILL CALL</td><td>3:00 PM ET</td></tr>
+<tr><td>8Z</td><td>WILLCALL-Service Center/SVC CTR</td><td>5:00 PM ET</td></tr>
 
-  <tr><td>9S</td><td>SPEEDEE</td><td>N/A</td></tr>
-  <tr><td>9X</td><td>LOCAL EXP SERVICE</td><td>N/A</td></tr>
+<tr><td>9S</td><td>SPEEDEE</td><td>N/A</td></tr>
+<tr><td>9X</td><td>LOCAL EXP SERVICE</td><td>N/A</td></tr>
 
-  <tr><td>R9</td><td>GRAYBAR TRUCK PICKUP</td><td>N/A</td></tr>
-
+<tr><td>R9</td><td>GRAYBAR TRUCK PICKUP</td><td>N/A</td></tr>
 </table>
+
+<!-- SHIPPING EXCEPTIONS -->
+<section id="shipping-exceptions" class="shipping-exceptions">
+
+<h2>Shipping Exceptions &amp; Special Requirements</h2>
+
+<div class="shipping-exceptions-intro">
+    Select a question below to view shipping details specific to NESC.
+
+    <p>
+        <strong>
+            Highlighted orange questions indicate reported shipping
+            exceptions or special requirements.
+        </strong>
+        Questions without highlighting have no additional exceptions reported.
+    </p>
+</div>
+
+<!-- QUESTION 1 -->
+<details class="has-exception">
+<summary>
+Are there certain product types that cannot ship to a specific branch?
+<span class="exception-label">Exception Reported</span>
+</summary>
+
+<div class="exception-answer">
+    <div class="restriction-box">
+        <strong>Reshipment Material Verification</strong>
+
+        <p>
+            Before processing a reshipment, verify whether the receiving
+            branch already has the material in stock.
+        </p>
+    </div>
+</div>
+</details>
+
+<!-- QUESTION 2 -->
+<details class="has-exception">
+<summary>
+Are there different cutoff times for certain branches?
+<span class="exception-label">Exception Reported</span>
+</summary>
+
+<div class="exception-answer">
+
+<strong>NESC Shipping Cutoff Times (Eastern Time)</strong>
+
+<table class="cutoff-table">
+<tr>
+    <th>Shipping Method</th>
+    <th>Cutoff Time</th>
+</tr>
+<tr><td>UPS</td><td>5:00 PM ET</td></tr>
+<tr><td>FedEx</td><td>3:00 PM ET</td></tr>
+<tr><td>LTL</td><td>3:00 PM ET</td></tr>
+<tr><td>Cross-Dock</td><td>4:00 PM ET</td></tr>
+<tr><td>Cross-Dock (PA &amp; NY)</td><td>6:00 PM ET</td></tr>
+<tr><td>Graybar Trucks</td><td>6:00 PM ET</td></tr>
+</table>
+
+<div class="restriction-box">
+<strong>Branch-Specific Cutoff Information</strong>
+
+<p>
+For branch-specific cutoff times, contact the receiving branch
+directly or your District Manager, who can provide information
+maintained on the shared drive.
+</p>
+
+<p>
+<strong>Important:</strong>
+Some manager-provided cutoff times differ from the standard
+route schedule above. Verify the applicable cutoff with NESC
+before releasing time-sensitive orders.
+</p>
+</div>
+
+</div>
+</details>
+
+<!-- QUESTION 3 -->
+<details class="has-exception">
+<summary>
+Are there days or routes with special limitations?
+<span class="exception-label">Exception Reported</span>
+</summary>
+
+<div class="exception-answer">
+
+<ul>
+<li>
+<strong>Oversized Material:</strong>
+Ship via LTL rather than UPS.
+</li>
+
+<li>
+<strong>Hazardous Materials:</strong>
+Ship via LTL rather than UPS, subject to applicable
+carrier requirements.
+</li>
+
+<li>
+<strong>Offshore Shipments:</strong>
+Certification is required before shipping.
+</li>
+</ul>
+
+</div>
+</details>
+
+<!-- QUESTION 4 -->
+<details class="has-exception">
+<summary>
+Are there any delivery frequency exceptions?
+<span class="exception-label">Exception Reported</span>
+</summary>
+
+<div class="exception-answer">
+
+<strong>Cutoff Flexibility Based on Shipping Volume</strong>
+
+<ul>
+<li>
+<strong>High-Volume Days:</strong>
+Published shipping cutoff times must be strictly followed.
+</li>
+
+<li>
+<strong>Lower-Volume Days:</strong>
+Orders may be released after the standard cutoff when
+operationally feasible. Email notification is required.
+</li>
+</ul>
+
+<p>
+Late releases are not guaranteed and depend on daily shipping volume.
+</p>
+
+</div>
+</details>
+
+<!-- QUESTION 5 -->
+<details class="has-exception">
+<summary>
+Are there restrictions on wire, conduit, strut, pipe, or oversized material?
+<span class="exception-label">Exception Reported</span>
+</summary>
+
+<div class="exception-answer">
+
+<div class="restriction-box">
+
+<strong>Oversized Material &amp; Cross-Dock Limitations</strong>
+
+<p>
+There are no standard size restrictions for LTL shipments.
+However, material too large for conventional transportation
+must be coordinated through a third-party flatbed carrier.
+</p>
+
+</div>
+
+<h3>Pipe and Conduit Cross-Dock Thresholds</h3>
+
+<table class="cutoff-table">
+<tr>
+    <th>Material Size</th>
+    <th>Maximum Quantity</th>
+</tr>
+<tr><td>½&quot;–1&quot;</td><td>500 ft</td></tr>
+<tr><td>1¼&quot;–1½&quot;</td><td>250 ft</td></tr>
+<tr><td>Larger than 1½&quot;</td><td>100 ft</td></tr>
+<tr><td>Strut</td><td>150 ft</td></tr>
+</table>
+
+<p>
+<strong>Shipments Exceeding These Thresholds:</strong>
+</p>
+
+<p>
+If material exceeds the listed quantities, flatbed transportation
+may need to be coordinated.
+</p>
+
+<p>
+Alternatively, the order may be entered using route
+<strong>1H (Emergency Shipment)</strong>, with an email notification
+explaining the special shipping requirements.
+</p>
+
+<p>
+<strong>Important:</strong>
+Confirm the appropriate transportation arrangements with NESC
+before processing shipments exceeding these thresholds.
+</p>
+
+</div>
+</details>
+
+<!-- QUESTION 6 -->
+<details class="has-exception">
+<summary>
+Are there any other branch-specific shipping requirements employees should be aware of?
+<span class="exception-label">Exception Reported</span>
+</summary>
+
+<div class="exception-answer">
+
+<strong>Branch Receiving &amp; Shipping Hours</strong>
+
+<p>
+Receiving and shipping hours vary by branch.
+</p>
+
+<p>
+Employees should consult the shared drive for branch-specific
+operating hours. If access is unavailable, contact the
+District Manager to request access or obtain the information.
+</p>
+
+</div>
+</details>
+
+</section>
+
+<!-- WIRE CUTTING SERVICE -->
+<section id="wire-cutting" class="wire-cutting">
 
 <h2>Wire Cutting Service</h2>
 
 <p><strong>Next Day Delivery</strong></p>
 
 <p>
-10 cuts or less: all cutoffs are 1 hour before the route cutoff times indicated above.<br>
+<strong>10 cuts or less:</strong>
+All cutoffs are one hour before the route cutoff times
+indicated above.
+<br>
 Same Day Shipping
 </p>
 
 <p>
-*11-20 cuts, please call to check availability —
-<strong>Next Day Delivery Possible</strong>
+<strong>*11-20 cuts:</strong>
+Please call to check availability.
+<strong>Next Day Delivery Possible.</strong>
 </p>
 
 <p>
-**All other cuts 2-Day Shipping —
-<strong>Second Day Delivery</strong>
+<strong>**All other cuts:</strong>
+2-Day Shipping.
+<strong>Second Day Delivery.</strong>
 </p>
 
 <p>
-*Same Day Shipping may be possible, please call the Service Center location for orders needed next day.
-The Service Center will make every effort to meet our customer's requirements.
+*Same Day Shipping may be possible. Please call the Service Center
+location for orders needed next day. The Service Center will make
+every effort to meet our customer's requirements.
 </p>
 
 <p>
-**Next Day Shipping may be possible for more cuts depending on overall volume of the wire cutting department.
-If Next Day delivery is required, please call the Service Center location.
-Our intention is to accommodate our customer's needs whenever possible.
+**Next Day Shipping may be possible for additional cuts depending
+on the overall volume of the wire cutting department.
+If Next Day delivery is required, please call the Service Center
+location. Our intention is to accommodate our customer's needs
+whenever possible.
 </p>
 
-<p>¹Subject to Carrier availability</p>
+<p>
+<strong>¹</strong> Subject to carrier availability.
+</p>
+
+</section>
+
+<!-- EASTERN TIME CLOCK -->
 <script>
+
 function updateETTime() {
     const now = new Date();
 
@@ -146,12 +576,14 @@ function updateETTime() {
         hour12: true
     });
 
-    document.getElementById("et-clock").innerHTML =
+    document.getElementById("et-clock").textContent =
         "Current Eastern Time: " + etTime + " ET";
 }
 
 updateETTime();
 setInterval(updateETTime, 1000);
+
 </script>
+
 </body>
 </html>
